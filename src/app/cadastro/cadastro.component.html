@@ -1,0 +1,32 @@
+<div class="container mt-5">
+  <div class="card shadow p-4">
+    <h2 class="text-center mb-4">Cadastrar Novo Jogo</h2>
+    
+    <form (ngSubmit)="salvarProduto()">
+      <div class="mb-3">
+        <label class="form-label">Nome do Produto:</label>
+        <input type="text" name="txtProduto" [(ngModel)]="produto.produto" class="form-control" placeholder="Ex: Elden Ring" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Descrição:</label>
+        <textarea name="txtDescricao" [(ngModel)]="produto.descricao" class="form-control" rows="3"></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Preço (R$):</label>
+        <input type="number" name="txtPreco" [(ngModel)]="produto.preco" class="form-control" required>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Nome da Foto (com extensão):</label>
+        <input type="text" name="txtFoto" [(ngModel)]="produto.foto" class="form-control" placeholder="Ex: jogo1.png">
+        <small class="text-muted">A imagem deve estar na pasta assets/imagens/</small>
+      </div>
+
+      <div class="d-grid gap-2">
+        <button type="submit" class="btn btn-success btn-lg">Cadastrar Jogo</button>
+      </div>
+    </form>
+  </div>
+</div>

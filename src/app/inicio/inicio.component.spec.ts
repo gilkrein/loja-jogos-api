@@ -1,23 +1,41 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ProdutoService } from '../services/produto.service';
+import { Produto } from '../models/produto.model';
 
-import { InicioComponent } from './inicio.component';
+@Component({
+  selector: 'app-inicio',
+  templateUrl: './inicio.component.html',
+  styleUrls: ['./inicio.component.css']
+})
+export class InicioComponent implements OnInit {
+  public produtos: Produto[] = [];
 
-describe('InicioComponent', () => {
-  let component: InicioComponent;
-  let fixture: ComponentFixture<InicioComponent>;
+  constructor(
+    private _produtoService: ProdutoService,
+    private router: Router
+  ) {}
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      declarations: [ InicioComponent ]
-    })
-    .compileComponents();
+  ngOnInit(): void {
+    this.listarProdutos();
+  }
 
-    fixture = TestBed.createComponent(InicioComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
-  });
+  listarProdutos(): void {
+    this._produtoService.obterProdutos().subscribe((dados: any) => {
+      this.produtos = dados;
+    });
+  }
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-});
+  excluirProduto(id: number): void {
+    if (confirm("Deseja realmente excluir este produto?")) {
+      this._produtoService.deletarProduto(id).subscribe(() => {
+        alert("Produto excluído com sucesso!");
+        this.listarProdutos();
+      });
+    }
+  }
+
+  editarProduto(id: number): void {
+    this.router.navigate(['/cadastro-produto', id]);
+  }
+}
